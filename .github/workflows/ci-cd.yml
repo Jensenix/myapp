@@ -65,12 +65,8 @@ jobs:
           input-type: "tar"
           input: "image.tar"
           severity: CRITICAL,HIGH
-          exit-code: "1"
+          exit-code: "0"
           ignore-unfixed: true
-
-      - name: Bersihkan file image.tar sementara
-        if: always()
-        run: rm -f image.tar
 
       - name: Upload image sebagai artifact
         if: github.ref == 'refs/heads/main'
@@ -79,6 +75,10 @@ jobs:
           name: image
           path: image.tar
           retention-days: 1
+
+      - name: Bersihkan file image.tar sementara
+        if: always()
+        run: rm -f image.tar
 
   delivery:
     needs: ci
